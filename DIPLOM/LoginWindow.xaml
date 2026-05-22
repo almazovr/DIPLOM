@@ -1,0 +1,108 @@
+﻿<!-- 📁 DIPLOM/LoginWindow.xaml -->
+<Window x:Class="DIPLOM.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔐 Вход" 
+        Height="550" Width="470"
+        WindowStartupLocation="CenterOwner" 
+        ResizeMode="NoResize" 
+        Background="#F5F5F5"
+        KeyDown="Window_KeyDown">
+
+    <Border Background="White" Margin="20" CornerRadius="12" Padding="30">
+        <StackPanel>
+            <!-- 🔹 Заголовок -->
+            <TextBlock Text="☕ Кафе" FontSize="28" FontWeight="Bold" 
+                       HorizontalAlignment="Center" Margin="0,0,0,8" Foreground="#212121"/>
+            <TextBlock Text="Вход в систему" FontSize="14" 
+                       HorizontalAlignment="Center" Margin="0,0,0,30" Foreground="#757575"/>
+
+            <!-- 🔹 Поле логина -->
+            <TextBlock Text="Логин" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
+            <TextBox x:Name="LoginBox" Height="44" FontSize="14" Padding="12,0" 
+                     BorderBrush="#E0E0E0" BorderThickness="1"
+                     KeyDown="Input_KeyDown">
+                <TextBox.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </TextBox.Resources>
+            </TextBox>
+
+            <!-- 🔹 Поле пароля -->
+            <TextBlock Text="Пароль" FontSize="12" FontWeight="SemiBold" Margin="0,20,0,5" Foreground="#424242"/>
+            <PasswordBox x:Name="PasswordBox" Height="44" FontSize="14" Padding="12,0" 
+                         BorderBrush="#E0E0E0" BorderThickness="1"
+                         KeyDown="Input_KeyDown">
+                <PasswordBox.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </PasswordBox.Resources>
+            </PasswordBox>
+
+            <!-- 🔹 Сообщение об ошибке -->
+            <TextBlock x:Name="ErrorText" Text="" Foreground="#F44336" 
+                       FontSize="12" Margin="0,12,0,0" Visibility="Collapsed" 
+                       TextWrapping="Wrap" TextAlignment="Center"/>
+
+            <!-- 🔹 Кнопки -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,30,0,0">
+                <Button x:Name="BtnLogin" Content="🔐 Войти" 
+                        Width="130" Height="46"
+                        Background="#4CAF50" Foreground="White"
+                        BorderThickness="0" FontSize="15" FontWeight="Bold"
+                        Cursor="Hand" Click="Login_Click" Margin="0,0,15,0">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <Button Content="Отмена" Width="130" Height="46"
+                        Background="#E0E0E0" Foreground="#424242"
+                        BorderThickness="0" FontSize="15"
+                        Cursor="Hand" Click="Cancel_Click">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+
+            <!-- 🔹 Ссылка на регистрацию -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,25,0,0">
+                <TextBlock Text="Нет аккаунта?" Foreground="#757575" VerticalAlignment="Center"/>
+                <Button Content="Зарегистрироваться" Background="Transparent" Foreground="#2196F3"
+                        BorderThickness="0" Padding="4,0" FontSize="13" FontWeight="SemiBold"
+                        Cursor="Hand" Click="BtnRegister_Click" Margin="4,0,0,0">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <TextBlock Text="{TemplateBinding Content}" 
+                                                   Foreground="{TemplateBinding Foreground}"
+                                                   TextDecorations="Underline"/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+            <!-- 🔹 Тестовые аккаунты (для разработки) -->
+            <TextBlock Text="Тестовые аккаунты:" FontSize="11" Foreground="#9E9E9E"
+                       HorizontalAlignment="Center" Margin="0,30,0,8"/>
+            <TextBlock Text="admin / Admin123!" FontSize="10" Foreground="#BDBDBD"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="client / Client123!" FontSize="10" Foreground="#BDBDBD"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="manager / Manager123!" FontSize="10" Foreground="#BDBDBD"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,249 @@
+﻿<!-- 📁 DIPLOM/ProductDetailWindow.xaml -->
+<Window x:Class="DIPLOM.ProductDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🍽️ Детали товара" 
+        Height="1000" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F9F9F9"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Loaded="Window_Loaded">
+
+    <Border Background="White" CornerRadius="12">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 🔹 Заголовок с кнопкой избранного -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Кнопка "Назад" -->
+                <Button Grid.Column="0" Content="← Назад" 
+                        Background="#F5F5F5" Foreground="#212121"
+                        BorderThickness="0" Padding="16,8" FontSize="14"
+                        Cursor="Hand" Click="BtnBack_Click"/>
+
+                <!-- Заголовок окна -->
+                <TextBlock Grid.Column="1" Text="Детали товара" 
+                           FontSize="20" FontWeight="Bold" 
+                           Foreground="#212121"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <!-- 🔹 Кнопка: В избранное (справа) -->
+                <Button x:Name="BtnFavorite" Grid.Column="2" Content="🤍" 
+                        Background="White" Foreground="Gray"
+                        BorderBrush="#E0E0E0" BorderThickness="1"
+                        Padding="12,8" FontSize="16" FontWeight="Bold"
+                        Cursor="Hand" Click="BtnFavorite_Click"
+                        ToolTip="Добавить в избранное"
+                        Width="50" Height="40"/>
+            </Grid>
+
+            <!-- 🔹 Основной контент с прокруткой -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="400"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 🔹 Секция 1: Изображение и информация о товаре -->
+                    <Grid Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="400"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Изображение товара -->
+                        <Border Grid.Column="0" Background="#FAFAFA" CornerRadius="12" 
+                                Margin="0,0,20,0" Padding="20">
+                            <Image x:Name="ImgProduct" Stretch="Uniform" MaxHeight="400"/>
+                        </Border>
+
+                        <!-- Информация о товаре -->
+                        <StackPanel Grid.Column="1">
+                            <TextBlock x:Name="TxtName" FontSize="32" FontWeight="Bold" 
+                                       Foreground="#212121" Margin="0,0,0,12"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock x:Name="TxtBrand" FontSize="14" Foreground="#757575" 
+                                       Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Описание" FontSize="18" FontWeight="Bold" 
+                                       Foreground="#212121" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TxtDescription" FontSize="14" Foreground="#424242" 
+                                       TextWrapping="Wrap" Margin="0,0,0,20" LineHeight="20"/>
+
+                            <TextBlock Text="Состав" FontSize="18" FontWeight="Bold" 
+                                       Foreground="#212121" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TxtComposition" FontSize="14" Foreground="#424242" 
+                                       TextWrapping="Wrap" Margin="0,0,0,20" LineHeight="20"/>
+
+                            <Border Background="#FFF3E0" Padding="16" CornerRadius="8" Margin="0,0,0,20">
+                                <TextBlock x:Name="TxtWeight" FontSize="14" Foreground="#E65100"
+                                           FontWeight="SemiBold"/>
+                            </Border>
+
+                            <!-- 🔹 Остаток на складе -->
+                            <TextBlock Text="Наличие на складе" FontSize="18" FontWeight="Bold" 
+                                       Foreground="#212121" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TxtStockQuantity" FontSize="14" FontWeight="SemiBold" 
+                                       Foreground="Green" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Цена" FontSize="18" FontWeight="Bold" 
+                                       Foreground="#212121" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="TxtPrice" FontSize="28" FontWeight="Bold" 
+                                       Foreground="#E30613"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 🔹 Секция 2: Блок отзывов о товаре (отдельная строка) -->
+                    <Border Grid.Row="1" Grid.ColumnSpan="2" 
+                            Background="White" CornerRadius="12" Padding="20"
+                            BorderBrush="#E0E0E0" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="⭐ Отзывы покупателей" FontSize="18" FontWeight="Bold" 
+                                       Margin="0,0,0,16"/>
+
+                            <!-- 🔹 Средний рейтинг -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <TextBlock x:Name="TxtAverageRating" FontSize="24" FontWeight="Bold" 
+                                           Foreground="#FFC107"/>
+                                <TextBlock Text=" из 5" FontSize="14" Foreground="#757575" 
+                                           VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                <TextBlock x:Name="TxtReviewCount" FontSize="14" Foreground="#757575" 
+                                           VerticalAlignment="Center" Margin="20,0,0,0"/>
+                            </StackPanel>
+
+                            <!-- 🔹 Список отзывов -->
+                            <ItemsControl x:Name="IcReviews" Margin="0,0,0,20" MaxHeight="350">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#FAFAFA" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                                    <TextBlock Text="{Binding UserName}" FontWeight="Bold" 
+                                                               Foreground="#212121"/>
+                                                    <TextBlock Text=" • " Foreground="#BDBDBD" Margin="4,0"/>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="⭐" Foreground="#FFC107"/>
+                                                        <TextBlock Text="{Binding Rating}" FontWeight="Bold" 
+                                                                   Foreground="#FFC107"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding CreatedAt, StringFormat='dd.MM.yyyy'}" 
+                                                               Foreground="#9E9E9E" Margin="8,0,0,0"/>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" 
+                                                           Foreground="#424242"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- 🔹 Форма добавления отзыва (показывается только авторизованным) -->
+                            <Border x:Name="ReviewForm" Background="#E3F2FD" CornerRadius="8" Padding="16" Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock Text="✍️ Оставить отзыв" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                                    <!-- 🔹 Рейтинг: 5 звёзд -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Text="Ваша оценка:" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                        <StackPanel x:Name="SpRating" Orientation="Horizontal">
+                                            <Button Content="⭐" Tag="1" Background="Transparent" BorderThickness="0" 
+                                                    FontSize="20" Cursor="Hand" Click="BtnStar_Click"/>
+                                            <Button Content="⭐" Tag="2" Background="Transparent" BorderThickness="0" 
+                                                    FontSize="20" Cursor="Hand" Click="BtnStar_Click"/>
+                                            <Button Content="⭐" Tag="3" Background="Transparent" BorderThickness="0" 
+                                                    FontSize="20" Cursor="Hand" Click="BtnStar_Click"/>
+                                            <Button Content="⭐" Tag="4" Background="Transparent" BorderThickness="0" 
+                                                    FontSize="20" Cursor="Hand" Click="BtnStar_Click"/>
+                                            <Button Content="⭐" Tag="5" Background="Transparent" BorderThickness="0" 
+                                                    FontSize="20" Cursor="Hand" Click="BtnStar_Click"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TxtSelectedRating" Margin="12,0,0,0" 
+                                                   VerticalAlignment="Center" FontWeight="Bold" Foreground="#2196F3"/>
+                                    </StackPanel>
+
+                                    <!-- 🔹 Комментарий -->
+                                    <TextBox x:Name="TxtReviewComment" Height="80" TextWrapping="Wrap" 
+                                             AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                                             Margin="0,0,0,12" Padding="8"
+                                             BorderBrush="#BDBDBD" BorderThickness="1"
+                                             Text="Ваш комментарий..." Foreground="Gray"
+                                             GotFocus="TxtReviewComment_GotFocus"
+                                             LostFocus="TxtReviewComment_LostFocus"/>
+
+                                    <!-- 🔹 Кнопка отправки -->
+                                    <Button x:Name="BtnSubmitReview" Content="Отправить отзыв" 
+                                            Background="#2196F3" Foreground="White"
+                                            BorderThickness="0" Padding="24,10" FontSize="14"
+                                            Cursor="Hand" Click="BtnSubmitReview_Click"
+                                            HorizontalAlignment="Right" IsEnabled="False"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 🔹 Кнопка "Оставить отзыв" (если не авторизован или форма скрыта) -->
+                            <Button x:Name="BtnAddReview" Content="✍️ Оставить отзыв" 
+                                    Background="#2196F3" Foreground="White"
+                                    BorderThickness="0" Padding="24,10" FontSize="14"
+                                    Cursor="Hand" Click="BtnAddReview_Click"
+                                    HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- 🔹 Нижняя панель с кнопками (всегда видна) -->
+            <Border Grid.Row="2" Background="#FAFAFA" Padding="20" CornerRadius="8" Margin="0,20,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 🔹 Количество: − 1 + -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="−" Width="40" Height="40" Background="#212121" Foreground="White"
+                                BorderThickness="0" FontSize="18" Cursor="Hand" Click="BtnDecrease_Click"/>
+                        <TextBox x:Name="TxtQuantity" Text="1" Width="60" Background="White" 
+                                 BorderThickness="1" BorderBrush="#E0E0E0" FontSize="16"
+                                 FontWeight="Bold" TextAlignment="Center" Margin="8,0,8,0"/>
+                        <Button Content="+" Width="40" Height="40" Background="#212121" Foreground="White"
+                                BorderThickness="0" FontSize="18" Cursor="Hand" Click="BtnIncrease_Click"/>
+                    </StackPanel>
+
+                    <!-- 🔹 Итого: сумма -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                        <TextBlock Text="Итого:" FontSize="14" Foreground="#757575"/>
+                        <TextBlock x:Name="TxtTotal" FontSize="24" FontWeight="Bold" Foreground="#212121"/>
+                    </StackPanel>
+
+                    <!-- 🔹 Кнопка "В корзину" -->
+                    <Button Grid.Column="2" Content="В корзину" Width="250" Height="50"
+                            Background="#E30613" Foreground="White" BorderThickness="0" 
+                            FontSize="16" FontWeight="Bold" Cursor="Hand" Click="BtnAddToCart_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

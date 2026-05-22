@@ -1,0 +1,161 @@
+﻿<!-- 📁 DIPLOM/WarehousePanelWindow.xaml -->
+<Window x:Class="DIPLOM.WarehousePanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="📦 Складская панель" 
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen" 
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 🔹 Заголовок -->
+        <Border Grid.Row="0" Background="White" Padding="20" CornerRadius="8" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="📦 Складская панель" FontSize="24" FontWeight="Bold" Foreground="#212121"/>
+                    <TextBlock x:Name="TxtWarehouseInfo" Text="" FontSize="13" Foreground="#757575" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="🔙 Назад" Width="100" Height="36"
+                            Background="#9E9E9E" Foreground="White" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnBack_Click" Margin="0,0,10,0"/>
+                    <Button Content="🚪 Выйти" Width="100" Height="36"
+                            Background="#F44336" Foreground="White" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 🔹 Основной контент -->
+        <Border Grid.Row="1" Background="White" Padding="20" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 🔹 Боковое меню -->
+                <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                    <TextBlock Text="МЕНЮ" FontSize="12" FontWeight="Bold" Foreground="#757575" Margin="0,0,0,10"/>
+
+                    <Button x:Name="BtnAllProducts" Content="📦 Все товары" Height="40" Margin="0,0,0,8"
+                            Background="#E3F2FD" Foreground="#1976D2" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnAllProducts_Click"/>
+
+                    <Button x:Name="BtnLowStock" Content="⚠️ Низкий остаток" Height="40" Margin="0,0,0,8"
+                            Background="#FFF3E0" Foreground="#E65100" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnLowStock_Click"/>
+
+                    <Button x:Name="BtnHistory" Content="📋 История" Height="40" Margin="0,0,0,8"
+                            Background="#F5F5F5" Foreground="#424242" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnHistory_Click"/>
+
+                    <Button x:Name="BtnExport" Content="📥 Экспорт" Height="40" Margin="0,0,0,8"
+                            Background="#E8F5E9" Foreground="#2E7D32" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnExport_Click"/>
+                </StackPanel>
+
+                <!-- 🔹 Область контента -->
+                <Border Grid.Column="1" Background="#FAFAFA" CornerRadius="6" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Заголовок -->
+                        <TextBlock x:Name="TxtSectionTitle" Grid.Row="0" 
+                                   Text="Управление складом" 
+                                   FontSize="18" FontWeight="Bold" Foreground="#212121"
+                                   Margin="0,0,0,12"/>
+
+                        <!-- 🔹 Панель действий -->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+                            <Button x:Name="BtnAddStock" Content="➕ Добавить на склад" Width="150" Height="32"
+                                    Background="#4CAF50" Foreground="White" BorderThickness="0"
+                                    FontSize="12" Cursor="Hand" Click="BtnAddStock_Click"
+                                    IsEnabled="False" Margin="0,0,8,0"/>
+
+                            <Button x:Name="BtnViewHistory" Content="📋 История" Width="100" Height="32"
+                                    Background="#2196F3" Foreground="White" BorderThickness="0"
+                                    FontSize="12" Cursor="Hand" Click="BtnViewHistory_Click"
+                                    IsEnabled="False"/>
+
+                            <TextBlock x:Name="TxtSelectionInfo" Text="" 
+                                       FontSize="12" Foreground="#757575"
+                                       VerticalAlignment="Center" Margin="16,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- 🔹 Таблица товаров -->
+                        <DataGrid x:Name="ProductsGrid" Grid.Row="2"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  RowBackground="White"
+                                  AlternatingRowBackground="#F9F9F9"
+                                  FontSize="12"
+                                  SelectionMode="Single"
+                                  SelectionChanged="ProductsGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Товар" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Бренд" Binding="{Binding Brand}" Width="100"/>
+                                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat='{}{0:C0} ₽'}" Width="90"/>
+
+                                <!-- 🔹 Колонка остатка с цветом -->
+                                <DataGridTemplateColumn Header="Остаток" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding StockQuantity}" 
+                                                       FontWeight="Bold"
+                                                       HorizontalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding StockQuantity}" Value="0">
+                                                                <Setter Property="Foreground" Value="#F44336"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StockQuantity}" Value="1">
+                                                                <Setter Property="Foreground" Value="#F44336"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StockQuantity}" Value="2">
+                                                                <Setter Property="Foreground" Value="#FF9800"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StockQuantity}" Value="3">
+                                                                <Setter Property="Foreground" Value="#FF9800"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StockQuantity}" Value="4">
+                                                                <Setter Property="Foreground" Value="#FF9800"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Header="Мин. остаток" Binding="{Binding MinStockThreshold}" Width="90"/>
+                                <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="70" IsReadOnly="True"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

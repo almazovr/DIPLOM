@@ -1,0 +1,110 @@
+﻿<!-- 📁 DIPLOM/RegisterWindow.xaml -->
+<Window x:Class="DIPLOM.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🔐 Регистрация" 
+        Height="600" Width="450"
+        WindowStartupLocation="CenterScreen"
+        Background="#F9F9F9"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="NoResize">
+
+    <Border Background="White" CornerRadius="12" BorderBrush="#E0E0E0" BorderThickness="1">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 🔹 Заголовок -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="🔐 Регистрация" FontSize="24" FontWeight="Bold" Foreground="#212121"/>
+                <TextBlock Text="Создайте аккаунт для заказа" FontSize="13" Foreground="#757575" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- 🔹 Форма регистрации -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- 🔹 ШАГ 1: Ввод данных -->
+                    <StackPanel x:Name="Step1Panel">
+                        <TextBlock Text="Логин *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtLogin" Margin="0,0,0,16" Padding="12,8" 
+                                 BorderBrush="#E0E0E0" BorderThickness="1" FontSize="14"/>
+
+                        <TextBlock Text="Email *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtEmail" Margin="0,0,0,16" Padding="12,8" 
+                                 BorderBrush="#E0E0E0" BorderThickness="1" FontSize="14"/>
+
+                        <TextBlock Text="Пароль *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="TxtPassword" Margin="0,0,0,16" Padding="12,8" 
+                                     BorderBrush="#E0E0E0" BorderThickness="1" FontSize="14"/>
+
+                        <TextBlock Text="Повторите пароль *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="TxtPasswordConfirm" Margin="0,0,0,24" Padding="12,8" 
+                                     BorderBrush="#E0E0E0" BorderThickness="1" FontSize="14"/>
+
+                        <Button x:Name="BtnSendCode" Content="📧 Получить код подтверждения" 
+                                Background="#2196F3" Foreground="White" BorderThickness="0"
+                                Padding="16,12" FontSize="14" FontWeight="SemiBold"
+                                Cursor="Hand" Click="BtnSendCode_Click"/>
+                    </StackPanel>
+
+                    <!-- 🔹 ШАГ 2: Ввод кода -->
+                    <StackPanel x:Name="Step2Panel" Visibility="Collapsed">
+                        <Border Background="#E3F2FD" Padding="16" CornerRadius="8" Margin="0,0,0,20">
+                            <StackPanel>
+                                <TextBlock Text="✉️ Код отправлен" FontWeight="Bold" Foreground="#1976D2"/>
+                                <TextBlock x:Name="TxtEmailHint" FontSize="13" Foreground="#1976D2" Margin="0,4,0,0"/>
+                                <TextBlock Text="⏰ Код действует 10 минут" FontSize="12" Foreground="#757575" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="Код из письма *" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtCode" Margin="0,0,0,24" Padding="12,8" 
+                                 BorderBrush="#E0E0E0" BorderThickness="1" FontSize="16"
+                                 HorizontalContentAlignment="Center" CharacterCasing="Upper"
+                                 MaxLength="6" TextChanged="TxtCode_TextChanged"/>
+
+                        <Button x:Name="BtnRegister" Content="✅ Зарегистрироваться" 
+                                Background="#4CAF50" Foreground="White" BorderThickness="0"
+                                Padding="16,12" FontSize="14" FontWeight="SemiBold"
+                                Cursor="Hand" Click="BtnRegister_Click"
+                                IsEnabled="False"/>
+                    </StackPanel>
+
+                    <!-- 🔹 Сообщения об ошибках -->
+                    <TextBlock x:Name="TxtError" Foreground="#E30613" FontSize="13" 
+                               TextWrapping="Wrap" Margin="0,0,0,16" Visibility="Collapsed"/>
+
+                    <!-- 🔹 Сообщения об успехе -->
+                    <TextBlock x:Name="TxtSuccess" Foreground="#4CAF50" FontSize="13" 
+                               TextWrapping="Wrap" Margin="0,0,0,16" Visibility="Collapsed"/>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 🔹 Нижняя панель -->
+            <Grid Grid.Row="2" Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="← Назад" 
+                        Background="Transparent" Foreground="#212121"
+                        BorderThickness="0" Padding="8,4" FontSize="13"
+                        Cursor="Hand" Click="BtnBack_Click"/>
+
+                <Button Grid.Column="2" Content="Уже есть аккаунт? Войти" 
+                        Background="Transparent" Foreground="#2196F3"
+                        BorderThickness="0" Padding="8,4" FontSize="13"
+                        Cursor="Hand" Click="BtnLogin_Click"/>
+            </Grid>
+
+        </Grid>
+    </Border>
+</Window>

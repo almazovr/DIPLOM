@@ -1,0 +1,213 @@
+﻿<!-- 📁 DIPLOM/ManagerPanelWindow.xaml -->
+<Window x:Class="DIPLOM.ManagerPanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="👨‍💼 Панель менеджера" 
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen" 
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 🔹 Заголовок -->
+        <Border Grid.Row="0" Background="White" Padding="20" CornerRadius="8" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="👨‍💼 Панель менеджера" FontSize="24" FontWeight="Bold" Foreground="#212121"/>
+                    <TextBlock x:Name="TxtManagerInfo" Text="" FontSize="13" Foreground="#757575" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="🔙 Назад" Width="100" Height="36"
+                            Background="#9E9E9E" Foreground="White" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnBack_Click" Margin="0,0,10,0"/>
+                    <Button Content="🚪 Выйти" Width="100" Height="36"
+                            Background="#F44336" Foreground="White" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 🔹 Основной контент -->
+        <Border Grid.Row="1" Background="White" Padding="20" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 🔹 Боковое меню -->
+                <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                    <TextBlock Text="МЕНЮ" FontSize="12" FontWeight="Bold" Foreground="#757575" Margin="0,0,0,10"/>
+
+                    <Button x:Name="BtnOrders" Content="📋 Заказы" Height="40" Margin="0,0,0,8"
+                            Background="#E3F2FD" Foreground="#1976D2" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnOrders_Click"/>
+
+                    <Button x:Name="BtnProducts" Content="📦 Товары" Height="40" Margin="0,0,0,8"
+                            Background="#F5F5F5" Foreground="#424242" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnProducts_Click"/>
+
+                    <!-- 🔹 Отчёт по кассирам: просмотр -->
+                    <Button x:Name="BtnCashierReport" Content="📊 Отчёт по кассирам" Height="40" Margin="0,0,0,8"
+                            Background="#E3F2FD" Foreground="#1976D2" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnCashierReport_Click"/>
+
+                    <!-- 🔹 Быстрая выгрузка отчёта по кассирам -->
+                    <Button x:Name="BtnExportCashierReportMenu" Content="📥 Выгрузка отчёта (кассиры)" Height="40" Margin="0,0,0,8"
+                            Background="#E8F5E9" Foreground="#2E7D32" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnExportCashierReportMenu_Click"
+                            ToolTip="Быстрый экспорт отчёта по кассирам в CSV за последний месяц"/>
+
+                    <Button x:Name="BtnReports" Content="📊 Отчёты" Height="40" Margin="0,0,0,8"
+                            Background="#F5F5F5" Foreground="#424242" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnReports_Click"/>
+
+                    <Button x:Name="BtnExportOrders" Content="📥 Выгрузка заказов" Height="40" Margin="0,0,0,8"
+                            Background="#E8F5E9" Foreground="#2E7D32" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnExportOrders_Click"
+                            ToolTip="Экспорт заказов в CSV-файл"/>
+
+                    <Button x:Name="BtnExportProducts" Content="📥 Выгрузка товаров" Height="40" Margin="0,0,0,8"
+                            Background="#E8F5E9" Foreground="#2E7D32" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnExportProducts_Click"
+                            ToolTip="Экспорт товаров в CSV-файл"/>
+
+                    <Button x:Name="BtnSettings" Content="⚙️ Настройки" Height="40" Margin="0,0,0,8"
+                            Background="#F5F5F5" Foreground="#424242" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" Click="BtnSettings_Click"/>
+                </StackPanel>
+
+                <!-- 🔹 Область контента -->
+                <Border Grid.Column="1" Background="#FAFAFA" CornerRadius="6" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Заголовок раздела -->
+                        <TextBlock x:Name="TxtSectionTitle" Grid.Row="0" 
+                                   Text="Выберите раздел меню" 
+                                   FontSize="18" FontWeight="Bold" Foreground="#212121"
+                                   Margin="0,0,0,12"/>
+
+                        <!-- 🔹 Панель управления (кнопки + инфо) -->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+                            <!-- Кнопки для заказов -->
+                            <StackPanel x:Name="OrderButtons" Orientation="Horizontal" Visibility="Collapsed">
+                                <Button x:Name="BtnChangeOrderStatus" Content="✏️ Статус" Width="100" Height="32"
+                                        Background="#FF9800" Foreground="White" BorderThickness="0"
+                                        FontSize="12" Cursor="Hand" Click="BtnChangeOrderStatus_Click"
+                                        ToolTip="Изменить статус заказа" IsEnabled="False"/>
+                            </StackPanel>
+
+                            <!-- 🔹 🔹 🔹 НОВАЯ ПАНЕЛЬ: Управление отчётом по кассирам (по умолчанию скрыта) -->
+                            <StackPanel x:Name="CashierReportButtons" Orientation="Horizontal" Visibility="Collapsed">
+                                <Button Content="📊 Сформировать" Width="140" Height="32"
+                                        Background="#2196F3" Foreground="White" BorderThickness="0"
+                                        FontSize="12" Cursor="Hand" Click="BtnGenerateReport_Click"
+                                        ToolTip="Показать отчёт в текстовом виде"/>
+
+                                <Button Content="💾 Экспорт CSV" Width="120" Height="32" Margin="8,0,0,0"
+                                        Background="#4CAF50" Foreground="White" BorderThickness="0"
+                                        FontSize="12" Cursor="Hand" Click="BtnExportCashierReport_Click"
+                                        ToolTip="Скачать отчёт в формате CSV"/>
+
+                                <!-- 🔹 🔹 🔹 КНОПКА ВЫБОРА ПЕРИОДА -->
+                                <Button Content="🗓️ Период" Width="100" Height="32" Margin="8,0,0,0"
+                                        Background="#9C27B0" Foreground="White" BorderThickness="0"
+                                        FontSize="12" Cursor="Hand" Click="BtnSelectPeriod_Click"
+                                        ToolTip="Выбрать период отчёта"/>
+                            </StackPanel>
+
+                            <!-- Информация о выбранном элементе -->
+                            <TextBlock x:Name="TxtSelectionInfo" Text="" 
+                                       FontSize="12" Foreground="#757575"
+                                       VerticalAlignment="Center" Margin="16,0,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- 🔹 Область с контентом -->
+                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                            <Grid>
+                                <!-- Текстовый контент (по умолчанию виден) -->
+                                <TextBlock x:Name="TxtContent" 
+                                           Text="Выберите раздел меню" 
+                                           FontSize="14" Foreground="#424242"
+                                           TextWrapping="Wrap" LineHeight="22"/>
+
+                                <!-- 🔹 Таблица заказов -->
+                                <DataGrid x:Name="OrdersGrid" 
+                                          Visibility="Collapsed"
+                                          AutoGenerateColumns="False"
+                                          CanUserAddRows="False"
+                                          CanUserDeleteRows="False"
+                                          CanUserResizeRows="False"
+                                          HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal"
+                                          RowBackground="White"
+                                          AlternatingRowBackground="#F9F9F9"
+                                          FontSize="12"
+                                          SelectionMode="Single"
+                                          SelectionChanged="OrdersGrid_SelectionChanged"
+                                          Margin="0,0,0,20">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="*"/>
+                                        <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="120">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="#1976D2"/>
+                                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat='{}{0:C0} ₽'}" Width="100"/>
+                                        <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt, StringFormat='{}{0:dd.MM.yyyy}'}" Width="110"/>
+                                        <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="150"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <!-- 🔹 Таблица товаров (только просмотр) -->
+                                <DataGrid x:Name="ProductsGrid" 
+                                          Visibility="Collapsed"
+                                          AutoGenerateColumns="False"
+                                          CanUserAddRows="False"
+                                          CanUserDeleteRows="False"
+                                          CanUserResizeRows="False"
+                                          HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal"
+                                          RowBackground="White"
+                                          AlternatingRowBackground="#F9F9F9"
+                                          FontSize="12"
+                                          SelectionMode="Single"
+                                          IsReadOnly="True"
+                                          Margin="0,0,0,20">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                                        <DataGridTextColumn Header="Бренд" Binding="{Binding Brand}" Width="120"/>
+                                        <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat='{}{0:C0} ₽'}" Width="100"/>
+                                        <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="120"/>
+                                        <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="70" IsReadOnly="True"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
